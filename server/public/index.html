@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TOGE8008 | Perangkat</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="dashboard">
+    <header>
+      <div>
+        <strong>TOGE8008</strong
+        ><span class="header-sub">Remote Device Manager · 4.0.0</span>
+      </div>
+      <button id="logout" class="secondary">Keluar</button>
+    </header>
+    <main>
+      <div class="section-head">
+        <div>
+          <h1>Perangkat Android</h1>
+          <p class="muted">Buka setiap HP dalam jendela kontrol terpisah.</p>
+        </div>
+      </div>
+      <section class="summary" aria-label="Ringkasan">
+        <article>
+          <span>Terhubung ke panel</span><strong id="total">0</strong>
+        </article>
+        <article><span>Online</span><strong id="online">0</strong></article>
+        <article>
+          <span>Offline di panel</span><strong id="offline">0</strong>
+        </article>
+        <article>
+          <span>Kontrol siap</span><strong id="ready">0</strong>
+        </article>
+      </section>
+      <section class="pair-card">
+        <h2>Hubungkan perangkat</h2>
+        <p class="muted">
+          Masukkan kode sesi dari HP setelah pemilik menyetujui berbagi layar.
+        </p>
+        <form id="pair">
+          <label for="code" class="sr-only">Kode sesi</label
+          ><input
+            id="code"
+            type="password"
+            autocomplete="off"
+            required
+            maxlength="129"
+            placeholder="Kode sesi dari HP"
+          /><button id="pairButton">Hubungkan</button>
+        </form>
+        <p id="message" role="status"></p>
+      </section>
+      <section class="list-card">
+        <div class="list-head">
+          <h2>Daftar perangkat</h2>
+          <span class="muted">Sesi aktif</span>
+        </div>
+        <div id="empty">Belum ada perangkat. Tambahkan kode sesi di atas.</div>
+        <div id="devices"></div>
+      </section>
+      <section class="list-card">
+        <h2>Inventaris dan riwayat</h2>
+        <button id="refreshInventory" class="secondary">Muat riwayat</button>
+        <p id="inventoryStatus" role="status"></p>
+        <details>
+          <summary>Perangkat terdaftar</summary>
+          <ul id="inventoryDevices"></ul>
+        </details>
+        <details>
+          <summary>Riwayat koneksi</summary>
+          <ul id="inventoryConnections"></ul>
+        </details>
+        <details>
+          <summary>Log audit</summary>
+          <ul id="inventoryAudit"></ul>
+        </details>
+      </section>
+      <p class="footnote">
+        Menutup jendela kontrol tidak menghentikan berbagi layar di HP. Hentikan
+        sesi dari HP untuk mencabut akses. Daftar perangkat hanya disimpan
+        selama panel ini terbuka.
+      </p>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
