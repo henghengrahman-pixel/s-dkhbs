@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TOGE8008 | Kontrol perangkat</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="popup">
+    <header class="popup-head">
+      <div>
+        <strong id="deviceName">Perangkat Android</strong
+        ><span id="status" class="header-sub" role="status"
+          >Menunggu koneksi dari panel…</span
+        >
+      </div>
+      <button id="close" class="secondary" aria-label="Tutup jendela">×</button>
+    </header>
+    <main class="popup-main">
+      <div id="screenWrap" class="screen-wrap">
+        <p id="placeholder">Buka jendela ini melalui dashboard.</p>
+        <video id="rtcScreen" autoplay muted playsinline hidden></video>
+        <img id="screen" alt="Layar perangkat" draggable="false" hidden />
+      </div>
+      <div class="popup-tools">
+        <div class="actions control-bar">
+          <button data-command="back" disabled>Back</button
+          ><button data-command="home" disabled>Home</button
+          ><button data-command="recent" disabled>Recent</button>
+        </div>
+        <div class="actions utility-bar">
+          <button id="fullscreen" class="secondary" disabled>Fullscreen</button
+          ><button id="diagnostics" class="secondary">Unduh log uji</button
+          ><button id="screenshot" class="secondary" disabled>
+            Screenshot
+          </button>
+        </div>
+        <form id="textForm" class="textrow">
+          <label for="remoteText" class="sr-only">Teks untuk kolom aktif</label
+          ><input
+            id="remoteText"
+            placeholder="Ganti teks pada kolom aktif"
+            maxlength="300"
+            autocomplete="off"
+            disabled
+          /><button id="sendText" disabled>Kirim</button>
+        </form>
+        <p id="diag" class="muted" aria-live="polite">Belum menerima frame.</p>
+        <p id="notice" role="status"></p>
+      </div>
+    </main>
+    <script src="/device.js"></script>
+  </body>
+</html>
